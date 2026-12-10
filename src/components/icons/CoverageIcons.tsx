@@ -1,103 +1,136 @@
-import type { SVGProps } from "react";
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { CoverageIcon } from "@/content/coverage";
+import styles from "./CoverageIcons.module.css";
 
 type Props = { className?: string };
 
-// pathLength=1 on every shape lets CSS "draw" each stroke in.
-const P = (p: SVGProps<SVGPathElement>) => <path pathLength={1} {...p} />;
-const C = (p: SVGProps<SVGCircleElement>) => <circle pathLength={1} {...p} />;
-
-const svg = {
-  viewBox: "0 0 48 48",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.5,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true,
+const file: Record<CoverageIcon, string> = {
+  uae: "ae",
+  saudi: "sa",
+  qatar: "qa",
+  kuwait: "kw",
+  bahrain: "bh",
+  oman: "om",
 };
 
-function Uae({ className }: Props) {
-  return (
-    <svg {...svg} className={className}>
-      <P d="M3 44h42" />
-      <P d="M12 44 14 28l1.5-8 1-8 .7-7 .6 7 1 8 1.7 8 2 16" />
-      <P d="M14 28h6.5M15.5 20h3.6M16.5 12h1.4" />
-      <P d="M30 8c9 5 12 15 10 36" />
-      <P d="M30 8v36" />
-      <P d="M33 19v25M36 27v17" />
-    </svg>
-  );
-}
+const SLICES = 64;     // more = smoother wave
+const AMP = 0.035;     // wave height (fraction of flag height)
+const SPEED = 2.6;     // wave speed
+const WAVELEN = 0.24;  // ripple tightness
+const PAD = 0.04;      // spare room so the wave isn't clipped
 
-function Saudi({ className }: Props) {
-  return (
-    <svg {...svg} className={className}>
-      <P d="M5 44h38" />
-      <P d="M14 44V10c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2v34" />
-      <P d="M18.5 8v10a5.5 5.5 0 0 0 11 0V8" />
-      <P d="M14 27h20M14 33h20M14 39h20" />
-      <P d="M24 8V3" />
-    </svg>
-  );
-}
+function Flag({ icon, className }: Props & { icon: CoverageIcon }) {
+  const boxRef = useRef<HTMLSpanElement>(null);
+  const cvRef = useRef<HTMLCanvasElement>(null);
 
-function Qatar({ className }: Props) {
-  return (
-    <svg {...svg} className={className}>
-      <P d="M12 44h24" />
-      <P d="M24 3c-3.2 4-5.2 9-5.2 15 0 3.4 1.2 5.6 2.2 8l-1.2 18h8.4L26 26c1-2.4 2.2-4.6 2.2-8 0-6-2-11-5.2-15" />
-      <P d="M24 8v17" />
-      <P d="M21.6 30l4.8 5M26.4 30l-4.8 5M21 37l6 6M27 37l-6 6" />
-    </svg>
-  );
-}
+  useEffect(() => {
+    const box = boxRef.current;
+    const cv = cvRef.current;
+    if (!box || !cv) return;
+    const ctx = cv.getContext("2d");
+    const off = document.createElement("canvas");
+    const octx = off.getContext("2d");
+    if (!ctx || !octx) return;
 
-function Kuwait({ className }: Props) {
-  return (
-    <svg {...svg} className={className}>
-      <P d="M4 44h40" />
-      <P d="M16 44 18 3l2 41" />
-      <C cx="18" cy="31" r="6" />
-      <C cx="18" cy="15" r="2.6" />
-      <P d="M30 44l1.5-26L33 44" />
-      <C cx="31.5" cy="34" r="4" />
-    </svg>
-  );
-}
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const img = new Image();
 
-function Bahrain({ className }: Props) {
-  return (
-    <svg {...svg} className={className}>
-      <P d="M3 44h42" />
-      <P d="M5 44c3-10 6-22 8-36 2 14 5 26 8 36" />
-      <P d="M27 44c3-10 6-22 8-36 2 14 5 26 8 36" />
-      <P d="M16.5 26h15" />
-      <C cx="24" cy="26" r="3.2" />
-      <P d="M24 22.8v-2M24 29.2v2M20.8 26h-2M27.2 26h2" />
-    </svg>
-  );
-}
+    let W = 0, H = 0, FH = 0;
+    let loaded = false;
+    let raf = 0;
 
-function Oman({ className }: Props) {
+    const draw = (t: number) => {
+      if (!loaded || !W) return;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.clearRect(0, 0, W, H);
+      const pad = (H - FH) / 2;
+      const sw = W / SLICES;
+      for (let i = 0; i < SLICES; i++) {
+        const grow = 0.15 + 0.85 * (i / (SLICES - 1)); // pole side stays calmer
+        const phase = t * SPEED - i * WAVELEN;
+        const dy = Math.sin(phase) * AMP * FH * grow;
+        const x0 = Math.floor(i * sw);
+        const x1 = i === SLICES - 1 ? W : Math.floor((i + 1) * sw) + 1; // 1px overlap = no gaps
+        const w = x1 - x0;
+        ctx.drawImage(off, x0, 0, w, FH, x0, pad + dy, w, FH);
+
+        const s = Math.cos(phase) * grow * 0.16; // light and shade on the folds
+        ctx.fillStyle = s > 0 ? `rgba(255,255,255,${s})` : `rgba(0,0,0,${-s})`;
+        ctx.fillRect(x0, pad + dy, w, FH);
+      }
+    };
+
+    const build = () => {
+      // render at 2x-3x the screen size, the browser then downsamples it sharply
+      const q = Math.min(Math.max(window.devicePixelRatio || 1, 4), 5);
+      W = Math.round(box.clientWidth * q);
+      H = Math.round(box.clientHeight * q);
+      if (!W || !H) return;
+      FH = Math.round(H / (1 + 2 * PAD));
+      cv.width = W;
+      cv.height = H;
+      off.width = W;
+      off.height = FH;
+      if (loaded) {
+        octx.imageSmoothingEnabled = true;
+        octx.imageSmoothingQuality = "high";
+        octx.drawImage(img, 0, 0, W, FH); // vector flag rasterised once at full resolution
+      }
+      draw(0);
+    };
+
+    const loop = (ms: number) => {
+      draw(ms / 1000);
+      raf = requestAnimationFrame(loop);
+    };
+    const start = () => {
+      if (!raf && !reduce) raf = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    img.onload = () => {
+      loaded = true;
+      build();
+    };
+    img.src = `/images/flags/${file[icon]}.svg`;
+
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) start();
+        else stop();
+      },
+      { threshold: 0.1 },
+    );
+    io.observe(box);
+
+    const ro = new ResizeObserver(build);
+    ro.observe(box);
+
+    return () => {
+      stop();
+      io.disconnect();
+      ro.disconnect();
+    };
+  }, [icon]);
+
   return (
-    <svg {...svg} className={className}>
-      <P d="M3 44h42" />
-      <P d="M5 44V28h38v16" />
-      <P d="M8 28V13h2.5v2.5h3V13H16v15" />
-      <P d="M32 28V8h2.5v3h3V8H40v20" />
-      <P d="M19.5 44V37a4.5 4.5 0 0 1 9 0v7" />
-      <P d="M5 28h3M16 28h16M40 28h3" />
-      <P d="M36 8V3l4 1.5L36 6" />
-    </svg>
+    <span ref={boxRef} className={[styles.flag, className].filter(Boolean).join(" ")} aria-hidden="true">
+      <canvas ref={cvRef} className={styles.canvas} />
+    </span>
   );
 }
 
 export const coverageIcons: Record<CoverageIcon, (p: Props) => React.JSX.Element> = {
-  uae: Uae,
-  saudi: Saudi,
-  qatar: Qatar,
-  kuwait: Kuwait,
-  bahrain: Bahrain,
-  oman: Oman,
+  uae: (p) => <Flag icon="uae" {...p} />,
+  saudi: (p) => <Flag icon="saudi" {...p} />,
+  qatar: (p) => <Flag icon="qatar" {...p} />,
+  kuwait: (p) => <Flag icon="kuwait" {...p} />,
+  bahrain: (p) => <Flag icon="bahrain" {...p} />,
+  oman: (p) => <Flag icon="oman" {...p} />,
 };

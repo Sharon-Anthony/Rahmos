@@ -13,15 +13,8 @@
 }
 .hq:hover .glow, .card:hover .glow { opacity: 1; }
 
-.icon { width: 100%; height: 100%; }
-.icon * { stroke-dasharray: 1; stroke-dashoffset: 0; }
-[data-inview="true"] .icon * { animation: draw 1.3s var(--ease) backwards; }
-[data-inview="true"] .icon > :nth-child(2) { animation-delay: 0.12s; }
-[data-inview="true"] .icon > :nth-child(3) { animation-delay: 0.24s; }
-[data-inview="true"] .icon > :nth-child(4) { animation-delay: 0.36s; }
-[data-inview="true"] .icon > :nth-child(5) { animation-delay: 0.48s; }
-[data-inview="true"] .icon > :nth-child(6) { animation-delay: 0.6s; }
-[data-inview="true"] .icon > :nth-child(7) { animation-delay: 0.72s; }
+.icon { width: 100%; }
+[data-inview="true"] .icon { animation: flagIn 0.9s var(--ease) 0.2s backwards; }
 
 /* ---------- headquarters ---------- */
 .hq {
@@ -37,7 +30,8 @@
   border: 3rem solid rgb(120 150 130 / 0.16);
   animation: drift 22s ease-in-out infinite alternate;
 }
-.hqIcon { position: relative; flex-shrink: 0; width: 6.5rem; height: 6.5rem; color: var(--gold-300); }
+
+.hqIcon { position: relative; flex-shrink: 0; width: 7rem; margin-left: -1.5rem; }
 .hqText { position: relative; display: grid; gap: var(--s-3); justify-items: start; }
 .hqText h3 { font-size: var(--step-3); }
 .hqCode {
@@ -65,8 +59,8 @@
 }
 [data-inview="true"] .card { animation: rise 0.8s var(--ease) calc(var(--k) * 0.1s + 0.35s) backwards; }
 .card:hover { transform: translateY(-6px); border-color: var(--gold-500); box-shadow: 0 18px 34px -18px rgb(15 36 64 / 0.35); }
-.card .icon { width: 4.5rem; height: 4.5rem; margin-block: var(--s-2) var(--s-3); transition: color 0.3s, transform 0.5s var(--ease); }
-.card:hover .icon { color: var(--gold-500); transform: translateY(-3px) scale(1.06); }
+.card .icon { width: 5.9rem; margin-block: var(--s-2) var(--s-3); transition: transform 0.5s var(--ease); }
+.card:hover .icon { transform: translateY(-3px) scale(1.06); }
 .card h3 { font-size: var(--step-1); }
 .card p { font-size: var(--step--1); color: var(--text-muted); }
 .code { position: absolute; top: var(--s-3); left: var(--s-4); font-size: 0.72rem; letter-spacing: 0.22em; color: var(--text-muted); }
@@ -75,6 +69,7 @@
   background: var(--gold-500); transform: scaleX(0); transition: transform 0.5s var(--ease);
 }
 .card:hover::after { transform: scaleX(1); }
+.hqIcon .icon { filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.6)); }
 
 /* ---------- tablet: 3 + 2 centred ---------- */
 @media (min-width: 40rem) and (max-width: 63.99rem) {
@@ -113,13 +108,13 @@
 /* ---------- small screens ---------- */
 @media (max-width: 40rem) {
   .hq { flex-direction: column; align-items: flex-start; gap: var(--s-4); padding: var(--s-6); }
-  .hqIcon { width: 4.5rem; height: 4.5rem; }
+  .hqIcon { width: 5rem; }
   .hqText h3 { font-size: var(--step-2); }
   .hqCode { top: var(--s-4); translate: none; font-size: 4rem; right: var(--s-4); }
 }
 
 /* ---------- motion ---------- */
-@keyframes draw   { from { stroke-dashoffset: 1; } }
+@keyframes flagIn { from { opacity: 0; transform: translateX(-10px) scale(0.92); } }
 @keyframes rise   { from { opacity: 0; transform: translateY(22px); } }
 @keyframes lineIn { from { transform: scaleX(0); } }
 @keyframes flow   { to { background-position: 12px 0; } }

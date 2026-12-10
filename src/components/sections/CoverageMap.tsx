@@ -21,6 +21,9 @@ export function CoverageMap() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  el.querySelectorAll("svg").forEach((s) => s.pauseAnimations());
+}
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
