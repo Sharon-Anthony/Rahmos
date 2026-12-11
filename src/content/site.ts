@@ -1,17 +1,17 @@
 // Company-wide facts. Anything marked TODO is not in the brochure and must be supplied by the client.
 export const site = {
-  name: "Rahmos Consultancies FZC LLC",
+  name: "Rahmos Consultancies LLC",
   shortName: "Rahmos",
   descriptor: "Corporate Services & Management Consultancy",
-  tagline: "Your trusted partner for company setup, compliance & business growth across the GCC.",
-  founded: 2026,
+  tagline: "Your trusted partner for company setup, compliance & business growth in the UAE and around the world.",
+  founded: 2020,
   hq: "Dubai, United Arab Emirates",
-  entityType: "Free Zone Company (FZC LLC)",
+  // entityType: "Limited Liability Company (LLC)",
   coreBusiness: "CSP & Management Consulting",
-  coverage: "UAE & GCC",
+  coverage: "UAE, GCC & Global",
   contact: {
     phone: "TODO",       // e.g. +971 X XXX XXXX
-    whatsapp: "TODO",    // digits only, e.g. 9715XXXXXXXX
+    whatsapp: "94773886445",    // digits only, e.g. 9715XXXXXXXX
     email: "TODO",
     address: "TODO",
   },
@@ -33,7 +33,7 @@ export const nav: ReadonlyArray<{ label: string; href: string; dropdown?: boolea
 
 export const heroFacts = [
   { label: "Based in", value: "Dubai, United Arab Emirates" },
-  { label: "Operating", value: "Across the GCC Region" },
+  { label: "Operating", value: "UAE & Globally" },
   { label: "Focus", value: "CSP · Management Consulting" },
 ] as const;
 

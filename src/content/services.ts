@@ -17,7 +17,7 @@ export const services: Service[] = [
     slug: "visa-processing",
     title: "Visa processing",
     summary:
-      "Investor, partner and employment visa services: entry permits, medical testing, Emirates ID, visa stamping and residency renewals, managed from start to finish.",
+      "family and dependent visas" +"→" + "Investor, partner, employment and family dependent visa services: entry permits, medical testing, Emirates ID, visa stamping and residency renewals, managed from start to finish.",
     tags: ["Investor", "Employment", "Family"],
   },
   {
@@ -36,16 +36,44 @@ export const services: Service[] = [
   },
   {
     slug: "tax-advisory",
-    title: "Tax advisory: VAT & corporate tax",
+    title: "Tax advisory: VAT, CT & Invoice",
     summary:
       "VAT registration and filing, UAE Corporate Tax registration and compliance, transfer pricing guidance where relevant, and FTA liaison on your behalf.",
-    tags: ["VAT", "Corporate tax", "FTA"],
+    tags: ["VAT", "Corporate tax", "Invoice", "FTA"],
   },
   {
     slug: "consulting-compliance",
-    title: "Management consulting & compliance",
+    title: "Management consulting & PRO services",
     summary:
-      "Corporate secretarial and PRO services, licence renewals, establishment card processing, and management advisory to support structure, growth and governance decisions.",
+      "Corporate secretarial, licence renewals, establishment card processing, and management advisory to support structure, growth and governance decisions.",
     tags: ["PRO", "Renewals", "Advisory"],
+  },
+    {
+    slug: "golden-visa",
+    title: "Golden Visa",
+    summary:
+      "Long-term UAE residency for investors, entrepreneurs, skilled professionals and property owners, with the full application managed for you.",
+    tags: ["Investor", "Entrepreneur", "Talent"],
+  },
+  {
+    slug: "pro-services",
+    title: "PRO services",
+    summary:
+      "Government paperwork handled for you: licence renewals, establishment cards, document attestation, amendments and typing-centre work.",
+    tags: ["Renewals", "Attestation", "Amendments"],
+  },
+  {
+    slug: "trademark-registration",
+    title: "Trademark registration",
+    summary:
+      "Protect your brand name and logo in the UAE: availability search, filing, follow-up with the authority and registration certificate.",
+    tags: ["Brand search", "Filing", "Renewals"],
+  },
+  {
+    slug: "global-company-setup",
+    title: "Global company setup",
+    summary:
+      "Company formation in leading offshore and international jurisdictions, with a clear breakdown of options by country.",
+    tags: ["Offshore", "International", "20 jurisdictions"],
   },
 ];

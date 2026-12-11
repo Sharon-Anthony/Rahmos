@@ -47,8 +47,8 @@ export const serviceDetails: ServiceDetail[] = [
     goodToKnow:
       "Requirements differ between authorities and change from time to time. We confirm the current list for your chosen jurisdiction before you pay anything.",
     faqs: [
-      { q: "Mainland or free zone: how do I choose?", a: "It depends on where your customers are. Mainland licences allow trading across the UAE market; free zones offer simpler setup but with some limits on local trading. We walk you through both for your case." },
-      { q: "Can I own 100% of my company?", a: "In many cases yes, in both mainland and free zones, depending on the activity. We confirm this for your activity during the first call." },
+      { q: "Mainland or free zone: which is right for my business?", a: "The right jurisdiction depends on your business activities, target market, operational requirements, and long-term objectives. Mainland companies generally offer broader flexibility to conduct business across the UAE, while free zones provide jurisdiction-specific benefits, licensing options, and business incentives." },
+      { q: "Is 100% foreign ownership allowed?", a: "Yes. 100% foreign ownership is permitted for most business activities across UAE mainland and free zones." },
       { q: "Do I need to live in the UAE to set up?", a: "Not always. Some steps can be completed remotely. We tell you upfront which ones need you in person." },
       { q: "How long does it take?", a: "It varies by authority and how ready your documents are. We give you a realistic timeline for your route before we begin." },
     ],
@@ -70,11 +70,12 @@ export const serviceDetails: ServiceDetail[] = [
       { title: "Medical & Emirates ID", text: "Booking the medical test and Emirates ID biometrics at approved centres." },
       { title: "Visa stamping", text: "Final stamping and issue of your residence visa." },
       { title: "Renewals & cancellations", text: "Reminders and handling before expiry, so nothing lapses." },
+      { title: "Family & dependent visas", text: "Visas for your spouse, children and parents, from entry permit to Emirates ID." },
     ],
     steps: [
       { title: "Eligibility check", text: "We confirm which visa category you qualify for." },
       { title: "Permit or status change", text: "We file the entry permit or convert your status." },
-      { title: "Medical & biometrics", text: "We book your appointments and tell you what to bring." },
+      { title: "Medical & biometrics", text: "We book your appointments, tell you what to bring and guide you on what to do at each step." },
       { title: "Visa issued", text: "Your residence visa is stamped and Emirates ID follows." },
     ],
     documents: [
@@ -84,6 +85,7 @@ export const serviceDetails: ServiceDetail[] = [
       "Employment contract or offer letter (employees)",
       "Attested marriage or birth certificates (family visas)",
       "Proof of accommodation, where required",
+      "Marriage and birth certificates (attested), for family visas",
     ],
     goodToKnow:
       "Processing times and requirements depend on the visa type and the issuing authority. We give you the current checklist before we file.",
@@ -105,10 +107,10 @@ export const serviceDetails: ServiceDetail[] = [
       { label: "Typical timeline", value: "Varies by bank and profile" },
     ],
     included: [
-      { title: "Bank selection", text: "We match your profile and activity to banks that are likely to say yes." },
+      { title: "Bank selection", text: "We match your profile and activity to maximise your chances of successful account opening." },
       { title: "Document preparation", text: "A clean, complete application pack so there are fewer back-and-forth requests." },
       { title: "KYC coordination", text: "We help you answer compliance questions clearly and consistently." },
-      { title: "Follow-up", text: "We chase the bank for you and keep you posted until the account is live." },
+      { title: "Follow-up", text: "We ensure your business banking application is taken through to account opening." },
     ],
     steps: [
       { title: "Profile review", text: "We look at your structure, activity and source of funds." },
@@ -125,10 +127,10 @@ export const serviceDetails: ServiceDetail[] = [
       "Contracts or invoices with customers or suppliers, where relevant",
     ],
     goodToKnow:
-      "Approval is always the bank's decision and we cannot guarantee it. What we do is present your case as clearly and completely as possible.",
+  "Banking Made Seamless. We secure the right banking solution, tailored to your business profile and requirements.",
     faqs: [
-      { q: "Can you guarantee the account will open?", a: "No. Each bank decides on its own. We improve your odds with a well-prepared application and the right bank choice." },
-      { q: "Do I need to visit the bank?", a: "Often the signatories need to attend at least once. We tell you in advance." },
+      { q: "Can you ensure successful bank account opening?", a: "We carefully assess your business profile, identify the most suitable banking partner, and manage the application with precision to ensure it meets the bank's requirements and is positioned for a smooth approval process." },
+      { q: "Is a physical bank visit required to open an account?", a: "Not necessarily. Depending on your business profile and the bank's requirements, the account opening process can be completed entirely remotely or may require a one-time visit. We guide you through the most convenient option." },
       { q: "Can I open an account before my company is fully set up?", a: "Usually the licence is required first. We plan the order of steps so there is no wasted time." },
     ],
   },
@@ -173,13 +175,13 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "tax-advisory",
-    eyebrow: "Tax advisory: VAT & corporate tax",
+    eyebrow: "Tax advisory: VAT, CT & Invoice",
     headline: "Registered on time. Filed correctly.",
     intro:
       "UAE tax rules are clear once someone explains them in order. We register you, file for you, and answer to the Federal Tax Authority on your behalf.",
     facts: [
       { label: "Best for", value: "Any UAE business" },
-      { label: "Covers", value: "VAT · Corporate tax" },
+      { label: "Covers", value: "VAT · Corporate tax · Invoice" },
       { label: "Liaison", value: "Federal Tax Authority (FTA)" },
     ],
     included: [
@@ -214,7 +216,7 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "consulting-compliance",
-    eyebrow: "Management consulting & compliance",
+    eyebrow: "Management consulting & PRO services",
     headline: "The steady hand behind a growing business.",
     intro:
       "Licences expire, shareholders change and rules move. We keep your paperwork in order and give practical advice when you are deciding how to structure and grow.",
@@ -225,7 +227,6 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     included: [
       { title: "Corporate secretarial", text: "Records, resolutions and amendments to your company documents." },
-      { title: "PRO services", text: "Government paperwork handled for you, from submissions to collections." },
       { title: "Licence renewals", text: "Renewals tracked and filed ahead of expiry." },
       { title: "Establishment card", text: "Issue and renewal of your establishment card." },
       { title: "Management advisory", text: "A sounding board on structure, growth and governance." },
@@ -249,6 +250,159 @@ export const serviceDetails: ServiceDetail[] = [
       { q: "How early should I start a licence renewal?", a: "As early as possible: ideally a few weeks before expiry. We track dates for our ongoing clients." },
       { q: "Can you act as my PRO only?", a: "Yes. You can use our PRO service on its own, without any of our other services." },
       { q: "Do you offer one-off advice?", a: "Yes. Ask us for a single consultation if you only need guidance on a specific decision." },
+    ],
+  },
+    {
+    slug: "golden-visa",
+    eyebrow: "Golden Visa",
+    headline: "Long-term UAE residency, without the guesswork.",
+    intro:
+      "The Golden Visa gives eligible investors, entrepreneurs, specialised professionals and property owners long-term residency in the UAE. We check which category you qualify for and manage the full application.",
+    facts: [
+      { label: "Best for", value: "Investors, entrepreneurs, professionals" },
+      { label: "Validity", value: "Long-term residency" },
+      { label: "Typical timeline", value: "Varies by category" },
+    ],
+    included: [
+      { title: "Eligibility check", text: "We review your profile and tell you which Golden Visa category fits you." },
+      { title: "Document preparation", text: "We prepare and review every document before submission." },
+      { title: "Application filing", text: "We submit your application and follow up with the authority." },
+      { title: "Medical, Emirates ID & stamping", text: "We arrange the remaining steps until your visa is issued." },
+      { title: "Family inclusion", text: "Guidance on adding your spouse and children to your residency." },
+    ],
+    steps: [
+      { title: "Eligibility review", text: "We confirm the category and requirements that apply to you." },
+      { title: "Document collection", text: "You send your documents and we check them." },
+      { title: "Application", text: "We file and track your application." },
+      { title: "Visa issued", text: "Medical test, Emirates ID and visa stamping are completed." },
+    ],
+    documents: [
+      "Passport copy and photographs",
+      "Proof of qualification (investment, property, business, salary or certificates, depending on category)",
+      "Current visa and Emirates ID, if resident",
+      "Health insurance details",
+    ],
+    goodToKnow:
+      "Criteria and thresholds are set by the authorities and can change. We confirm the current requirements for your category before you start.",
+    faqs: [
+      { q: "Who can apply for a Golden Visa?", a: "Several groups can qualify, including investors, entrepreneurs, property owners and certain professionals. We check which route fits you." },
+      { q: "Can my family be included?", a: "In most cases yes. We guide you on adding your spouse and children." },
+      { q: "Do I need to live in the UAE?", a: "Requirements on stay depend on the category. We explain the rules for yours." },
+    ],
+  },
+  {
+    slug: "pro-services",
+    eyebrow: "PRO services",
+    headline: "Government paperwork, off your desk.",
+    intro:
+      "Our Public Relations Officers handle your dealings with UAE government departments, so renewals, approvals and amendments are filed correctly and on time.",
+    facts: [
+      { label: "Best for", value: "Companies of every size" },
+      { label: "Works with", value: "Mainland and free zone entities" },
+      { label: "Engagement", value: "One-off or ongoing" },
+    ],
+    included: [
+      { title: "Licence renewals", text: "Tracked and filed ahead of expiry." },
+      { title: "Establishment card", text: "Issue and renewal of your establishment card." },
+      { title: "Document attestation", text: "Attestation and legalisation of commercial and personal documents." },
+      { title: "Amendments", text: "Changes to activities, partners, managers, name or address." },
+      { title: "Employee visa paperwork", text: "Visa and labour processing for your staff." },
+    ],
+    steps: [
+      { title: "Tell us what you need", text: "Share the task or let us review your licence and card dates." },
+      { title: "We prepare and file", text: "We collect documents and submit them to the right authority." },
+      { title: "We follow up", text: "We chase approvals and collect the results." },
+      { title: "Confirmation", text: "You receive the finished documents and a confirmation each time." },
+    ],
+    documents: [
+      "Trade licence and establishment card",
+      "Memorandum or articles of association",
+      "Owners' and managers' passports",
+      "Tenancy contract or registered address proof",
+    ],
+    goodToKnow:
+      "Some penalties build up daily after expiry. Tell us about upcoming dates early and we will handle the rest.",
+    faqs: [
+      { q: "Can I use your PRO service on its own?", a: "Yes. You do not need any of our other services." },
+      { q: "Do you handle one-off tasks?", a: "Yes. We take single tasks as well as ongoing support." },
+      { q: "Do you track renewal dates?", a: "Yes, for our ongoing clients, so nothing expires unnoticed." },
+    ],
+  },
+  {
+    slug: "trademark-registration",
+    eyebrow: "Trademark registration",
+    headline: "Your brand, legally yours.",
+    intro:
+      "Registering your trademark protects your name and logo from being used by others. We search, file and follow your application through to the registration certificate.",
+    facts: [
+      { label: "Best for", value: "Businesses, founders, brands" },
+      { label: "Protects", value: "Names, logos and slogans" },
+      { label: "Typical timeline", value: "Several months" },
+    ],
+    included: [
+      { title: "Availability search", text: "We check whether your mark is already taken or too similar to another." },
+      { title: "Class selection", text: "We pick the right trademark classes for your goods and services." },
+      { title: "Filing", text: "We prepare and submit your application." },
+      { title: "Follow-up", text: "We answer queries and objections from the authority." },
+      { title: "Certificate & renewal", text: "You receive your certificate, and we remind you before renewal is due." },
+    ],
+    steps: [
+      { title: "Brand search", text: "We check availability before you spend on filing." },
+      { title: "File", text: "We submit your application in the correct classes." },
+      { title: "Examination", text: "We handle any questions from the authority." },
+      { title: "Registration", text: "Your mark is registered and the certificate is issued." },
+    ],
+    documents: [
+      "Trade licence copy (for companies) or passport copy (for individuals)",
+      "Logo file in high resolution, if registering a logo",
+      "List of goods or services",
+      "Power of attorney, if required",
+    ],
+    goodToKnow:
+      "Registration generally protects you only in the country where you file. If you sell abroad, ask us about registering in other markets.",
+    faqs: [
+      { q: "Do I need a registered company first?", a: "Not always. Individuals can also register a trademark. We confirm what applies to you." },
+      { q: "How long does protection last?", a: "Trademarks are registered for a fixed period and can be renewed. We track the dates for you." },
+      { q: "Can I register abroad too?", a: "Yes. We can advise on international filing." },
+    ],
+  },
+  {
+    slug: "global-company-setup",
+    eyebrow: "Global company setup",
+    headline: "Set up in the right jurisdiction, wherever it is.",
+    intro:
+      "We help you form companies in leading international and offshore jurisdictions, and recommend the one that fits your activity, ownership and tax position.",
+    facts: [
+      { label: "Best for", value: "Holding, trading, investment and funds" },
+      { label: "Jurisdictions", value: "20 countries" },
+      { label: "Typical timeline", value: "Varies by country" },
+    ],
+    included: [
+      { title: "Jurisdiction comparison", text: "A plain comparison of options for your goals, cost and substance needs." },
+      { title: "Incorporation", text: "We prepare and file the incorporation documents." },
+      { title: "Registered agent & address", text: "Local agent and registered office where required." },
+      { title: "Banking support", text: "Guidance on opening a corporate account for the new entity." },
+      { title: "Annual compliance", text: "Renewals, filings and ongoing obligations in each country." },
+    ],
+    steps: [
+      { title: "Discovery call", text: "We learn what the entity will do and who will own it." },
+      { title: "Choose the country", text: "You get a recommendation with costs in writing." },
+      { title: "Incorporate", text: "We prepare, file and track the application." },
+      { title: "Bank and maintain", text: "We support banking and annual compliance." },
+    ],
+    documents: [
+      "Passport copies of all shareholders and directors",
+      "Proof of address (recent utility bill or bank statement)",
+      "Proposed company names",
+      "Business activity description",
+      "Source-of-funds information",
+    ],
+    goodToKnow:
+      "Rules on tax, reporting and economic substance differ by country and change often. We confirm the current position before you commit.",
+    faqs: [
+      { q: "Which countries do you cover?", a: "Cayman Islands, British Virgin Islands, UK, US, China, Singapore, Hong Kong, Bahamas, Panama, Switzerland, Malaysia, India, Cyprus, Malta, Canada, Seychelles, Marshall Islands, Nevis, Belize and Mauritius." },
+      { q: "Can I set up without travelling?", a: "In many cases yes. We tell you upfront which steps need you in person." },
+      { q: "How do I choose a country?", a: "It depends on your activity, ownership and tax goals. We compare the options with you on a free call." },
     ],
   },
 ];

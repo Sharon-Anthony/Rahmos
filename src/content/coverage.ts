@@ -2,8 +2,8 @@ export type CoverageIcon = "uae" | "saudi" | "qatar" | "kuwait" | "bahrain" | "o
 
 export const coverage = {
   intro:
-    "Headquartered in Dubai and working across the Gulf region, we support cross-border setups and regional expansion.",
-  note: "Core operations in the UAE. Regional support and referral network across GCC markets.",
+    "Headquartered in Dubai, we support cross border setups and expansion worldwide.",
+  note: "Core operations in the UAE. Regional support and referral network across GCC markets and around the world.",
   // Note: the brochure flags "adjust scope of services per market". Confirm with client before launch.
   markets: [
     { name: "United Arab Emirates", code: "UAE", icon: "uae", role: "Headquarters, Dubai" },

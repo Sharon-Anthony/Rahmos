@@ -21,7 +21,18 @@ export function EnquiryForm() {
     <form className={styles.form} onSubmit={onSubmit}>
       <label>Name<input name="name" required autoComplete="name" /></label>
       <label>Email<input name="email" type="email" required autoComplete="email" /></label>
-      <label>Phone<input name="phone" type="tel" autoComplete="tel" /></label>
+      <label>Phone
+        <div style={{ display: "flex", gap: "0.5rem" }}>
+          <select name="country_code" defaultValue="+971" aria-label="Country code">
+            <option value="+971">🇦🇪 +971</option>
+            <option value="+966">🇸🇦 +966</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+91">🇮🇳 +91</option>
+          </select>
+          <input name="phone" type="tel" autoComplete="tel-national" />
+        </div>
+      </label>
       <label>
         Service you need
         <select name="service" defaultValue="">

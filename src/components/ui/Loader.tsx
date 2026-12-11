@@ -19,7 +19,7 @@ export function Loader() {
       <div className={`${styles.panel} ${styles.bottom}`} />
       <div className={styles.content}>
         <img src="/images/logo.png" alt="Rahmos" height="64" className={styles.logo} />
-        <span className={styles.tag}>Corporate Services &middot; UAE &amp; GCC</span>
+        <span className={styles.tag}>Corporate Services &middot; UAE &amp; Global</span>
         <span className={styles.line}><i /></span>
       </div>
     </div>

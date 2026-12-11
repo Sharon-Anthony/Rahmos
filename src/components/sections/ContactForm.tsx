@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { services } from "@/content/services";
 import styles from "./ContactForm.module.css";
+import { CountryCode } from "@/components/ui/CountryCode";
 
 const short: Record<string, string> = {
   "company-setup": "Company setup",
@@ -10,6 +11,10 @@ const short: Record<string, string> = {
   accounting: "Accounting",
   "tax-advisory": "VAT & tax",
   "consulting-compliance": "Consulting & PRO",
+  "golden-visa": "Golden Visa",
+  "pro-services": "PRO services",
+  "trademark-registration": "Trademark",
+  "global-company-setup": "Global setup",
 };
 
 const options = [
@@ -37,7 +42,7 @@ export function ContactForm() {
       const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
       const json = await res.json();
       if (json.success) setSent(true);
-else { console.log(json); setStatus("error"); }
+      else { console.log(json); setStatus("error"); }
     } catch {
       setStatus("error");
     }
@@ -55,16 +60,10 @@ else { console.log(json); setStatus("error"); }
   return (
     <form className={styles.form} onSubmit={onSubmit}>
       <input type="checkbox" name="botcheck" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
-      <div className={styles.pair}>
-        <label>
-          <span>First name</span>
-          <input name="first" required autoComplete="given-name" />
-        </label>
-        <label>
-          <span>Last name</span>
-          <input name="last" autoComplete="family-name" />
-        </label>
-      </div>
+      <label>
+        <span>Full name</span>
+        <input name="name" required autoComplete="name" />
+      </label>
 
       <label>
         <span>Email</span>
@@ -74,7 +73,23 @@ else { console.log(json); setStatus("error"); }
       <label>
         <span>Phone</span>
         <div className={styles.phone}>
-          <b>+971</b>
+          {/* <select name="country_code" defaultValue="+971" aria-label="Country code">
+            <option value="+971">🇦🇪 +971</option>
+            <option value="+966">🇸🇦 +966</option>
+            <option value="+974">🇶🇦 +974</option>
+            <option value="+965">🇰🇼 +965</option>
+            <option value="+973">🇧🇭 +973</option>
+            <option value="+968">🇴🇲 +968</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+91">🇮🇳 +91</option>
+            <option value="+65">🇸🇬 +65</option>
+            <option value="+852">🇭🇰 +852</option>
+            <option value="+41">🇨🇭 +41</option>
+            <option value="+60">🇲🇾 +60</option>
+            <option value="+86">🇨🇳 +86</option>
+          </select> */}
+          <CountryCode />
           <input name="phone" type="tel" autoComplete="tel-national" placeholder="50 123 4567" />
         </div>
       </label>

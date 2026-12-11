@@ -9,7 +9,7 @@ type Props = { title?: string; lead?: string; cta?: boolean };
 
 export function ServicesList({
   title,
-  lead = "A complete, single-window solution for setting up and running a business in the UAE and wider GCC.",
+  lead = "A complete, single-window solution for setting up and running a business in the UAE and around the world.",
   cta = true,
 }: Props) {
   return (

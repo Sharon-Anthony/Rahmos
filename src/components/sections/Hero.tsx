@@ -18,7 +18,7 @@ export function Hero() {
         <h1 className={styles.name}>
           <span className={styles.mask}><span className={styles.word} style={d(0.35)}>Rahmos</span></span>{" "}
           <span className={styles.mask}><span className={`${styles.word} ${styles.gold}`} style={d(0.5)}>Consultancies</span></span>{" "}
-          <span className={styles.mask}><span className={styles.word} style={d(0.65)}>FZC LLC</span></span>
+          <span className={styles.mask}><span className={styles.word} style={d(0.65)}>LLC</span></span>
         </h1>
 
         <p className={styles.tagline} style={d(0.95)}>{site.tagline}</p>

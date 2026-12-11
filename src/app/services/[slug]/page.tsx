@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Jurisdictions } from "@/components/sections/Jurisdictions";
 import { notFound } from "next/navigation";
 import { services } from "@/content/services";
 import { getServiceDetail } from "@/content/serviceDetails";
@@ -35,6 +36,7 @@ export default async function ServicePage({ params }: Props) {
         prev={services[(i - 1 + services.length) % services.length]}
         next={services[(i + 1) % services.length]}
       />
+      {slug === "global-company-setup" && <Jurisdictions />}
       <Enquiry heading={`Ready to talk about ${services[i].title.toLowerCase()}?`} />
     </>
   );
