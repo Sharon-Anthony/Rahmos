@@ -10,7 +10,7 @@ export const services: Service[] = [
     slug: "company-setup",
     title: "Company setup & formation",
     summary:
-      "End-to-end incorporation across UAE mainland and free zone jurisdictions: trade name reservation, initial approval, licensing and company registration, plus offshore structures where suitable.",
+  "UAE company setup consultant for mainland, free zone and offshore structures: trade name reservation, initial approval, licensing and company registration.",
     tags: ["Mainland", "Free zone", "Offshore"],
   },
   {

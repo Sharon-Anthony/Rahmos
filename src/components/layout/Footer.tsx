@@ -87,7 +87,10 @@ export function Footer() {
           <p className={styles.legal}>
             {site.disclaimer} &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <a href="#main" className={styles.top}>Back to top &uarr;</a>
+          <div style={{ display: "flex", gap: "1.5rem", flex: "none" }}>
+            <Link href="/privacy/" className={styles.top}>Privacy Policy</Link>
+            <a href="#main" className={styles.top}>Back to top &uarr;</a>
+          </div>
         </div>
       </Container>
 

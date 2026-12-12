@@ -49,6 +49,8 @@ export const serviceDetails: ServiceDetail[] = [
     faqs: [
       { q: "Mainland or free zone: which is right for my business?", a: "The right jurisdiction depends on your business activities, target market, operational requirements, and long-term objectives. Mainland companies generally offer broader flexibility to conduct business across the UAE, while free zones provide jurisdiction-specific benefits, licensing options, and business incentives." },
       { q: "Is 100% foreign ownership allowed?", a: "Yes. 100% foreign ownership is permitted for most business activities across UAE mainland and free zones." },
+      { q: "What does Dubai free zone company formation cost?", a: "It depends on the free zone, business activity and number of visas. We give you an itemised quote with government fees and our fees before you commit." },
+      { q: "Do you offer Dubai company formation for UK residents?", a: "Yes, we support UK-based founders. Requirements depend on the jurisdiction and activity, and we confirm them at your first consultation." },
       { q: "Do I need to live in the UAE to set up?", a: "Not always. Some steps can be completed remotely. We tell you upfront which ones need you in person." },
       { q: "How long does it take?", a: "It varies by authority and how ready your documents are. We give you a realistic timeline for your route before we begin." },
     ],
@@ -127,8 +129,9 @@ export const serviceDetails: ServiceDetail[] = [
       "Contracts or invoices with customers or suppliers, where relevant",
     ],
     goodToKnow:
-  "Banking Made Seamless. We secure the right banking solution, tailored to your business profile and requirements.",
+      "Banking Made Seamless. We secure the right banking solution, tailored to your business profile and requirements.",
     faqs: [
+      { q: "Is UAE corporate bank account opening guaranteed?", a: "No. Each bank makes its own due diligence and approval decision. We provide UAE corporate bank account opening assistance: preparing documents, introducing suitable banks and following up." },
       { q: "Can you ensure successful bank account opening?", a: "We carefully assess your business profile, identify the most suitable banking partner, and manage the application with precision to ensure it meets the bank's requirements and is positioned for a smooth approval process." },
       { q: "Is a physical bank visit required to open an account?", a: "Not necessarily. Depending on your business profile and the bank's requirements, the account opening process can be completed entirely remotely or may require a one-time visit. We guide you through the most convenient option." },
       { q: "Can I open an account before my company is fully set up?", a: "Usually the licence is required first. We plan the order of steps so there is no wasted time." },
@@ -252,7 +255,7 @@ export const serviceDetails: ServiceDetail[] = [
       { q: "Do you offer one-off advice?", a: "Yes. Ask us for a single consultation if you only need guidance on a specific decision." },
     ],
   },
-    {
+  {
     slug: "golden-visa",
     eyebrow: "Golden Visa",
     headline: "Long-term UAE residency, without the guesswork.",

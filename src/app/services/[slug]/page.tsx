@@ -20,7 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = services.find((s) => s.slug === slug);
   const detail = getServiceDetail(slug);
   if (!service || !detail) return {};
-  return { title: service.title, description: detail.intro };
+  if (slug === "company-setup") {
+  return {
+    title: "Dubai Company Formation Consultant",
+    description: "UAE company setup consultant for mainland and free zone companies. Dubai business setup advisory from start to finish.",
+  };
+}
+return { title: service.title, description: detail.intro };
 }
 
 export default async function ServicePage({ params }: Props) {
