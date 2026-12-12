@@ -293,44 +293,44 @@ export const serviceDetails: ServiceDetail[] = [
       { q: "Do I need to live in the UAE?", a: "Requirements on stay depend on the category. We explain the rules for yours." },
     ],
   },
-  {
-    slug: "pro-services",
-    eyebrow: "PRO services",
-    headline: "Government paperwork, off your desk.",
-    intro:
-      "Our Public Relations Officers handle your dealings with UAE government departments, so renewals, approvals and amendments are filed correctly and on time.",
-    facts: [
-      { label: "Best for", value: "Companies of every size" },
-      { label: "Works with", value: "Mainland and free zone entities" },
-      { label: "Engagement", value: "One-off or ongoing" },
-    ],
-    included: [
-      { title: "Licence renewals", text: "Tracked and filed ahead of expiry." },
-      { title: "Establishment card", text: "Issue and renewal of your establishment card." },
-      { title: "Document attestation", text: "Attestation and legalisation of commercial and personal documents." },
-      { title: "Amendments", text: "Changes to activities, partners, managers, name or address." },
-      { title: "Employee visa paperwork", text: "Visa and labour processing for your staff." },
-    ],
-    steps: [
-      { title: "Tell us what you need", text: "Share the task or let us review your licence and card dates." },
-      { title: "We prepare and file", text: "We collect documents and submit them to the right authority." },
-      { title: "We follow up", text: "We chase approvals and collect the results." },
-      { title: "Confirmation", text: "You receive the finished documents and a confirmation each time." },
-    ],
-    documents: [
-      "Trade licence and establishment card",
-      "Memorandum or articles of association",
-      "Owners' and managers' passports",
-      "Tenancy contract or registered address proof",
-    ],
-    goodToKnow:
-      "Some penalties build up daily after expiry. Tell us about upcoming dates early and we will handle the rest.",
-    faqs: [
-      { q: "Can I use your PRO service on its own?", a: "Yes. You do not need any of our other services." },
-      { q: "Do you handle one-off tasks?", a: "Yes. We take single tasks as well as ongoing support." },
-      { q: "Do you track renewal dates?", a: "Yes, for our ongoing clients, so nothing expires unnoticed." },
-    ],
-  },
+  // {
+  //   slug: "pro-services",
+  //   eyebrow: "PRO services",
+  //   headline: "Government paperwork, off your desk.",
+  //   intro:
+  //     "Our Public Relations Officers handle your dealings with UAE government departments, so renewals, approvals and amendments are filed correctly and on time.",
+  //   facts: [
+  //     { label: "Best for", value: "Companies of every size" },
+  //     { label: "Works with", value: "Mainland and free zone entities" },
+  //     { label: "Engagement", value: "One-off or ongoing" },
+  //   ],
+  //   included: [
+  //     { title: "Licence renewals", text: "Tracked and filed ahead of expiry." },
+  //     { title: "Establishment card", text: "Issue and renewal of your establishment card." },
+  //     { title: "Document attestation", text: "Attestation and legalisation of commercial and personal documents." },
+  //     { title: "Amendments", text: "Changes to activities, partners, managers, name or address." },
+  //     { title: "Employee visa paperwork", text: "Visa and labour processing for your staff." },
+  //   ],
+  //   steps: [
+  //     { title: "Tell us what you need", text: "Share the task or let us review your licence and card dates." },
+  //     { title: "We prepare and file", text: "We collect documents and submit them to the right authority." },
+  //     { title: "We follow up", text: "We chase approvals and collect the results." },
+  //     { title: "Confirmation", text: "You receive the finished documents and a confirmation each time." },
+  //   ],
+  //   documents: [
+  //     "Trade licence and establishment card",
+  //     "Memorandum or articles of association",
+  //     "Owners' and managers' passports",
+  //     "Tenancy contract or registered address proof",
+  //   ],
+  //   goodToKnow:
+  //     "Some penalties build up daily after expiry. Tell us about upcoming dates early and we will handle the rest.",
+  //   faqs: [
+  //     { q: "Can I use your PRO service on its own?", a: "Yes. You do not need any of our other services." },
+  //     { q: "Do you handle one-off tasks?", a: "Yes. We take single tasks as well as ongoing support." },
+  //     { q: "Do you track renewal dates?", a: "Yes, for our ongoing clients, so nothing expires unnoticed." },
+  //   ],
+  // },
   {
     slug: "trademark-registration",
     eyebrow: "Trademark registration",

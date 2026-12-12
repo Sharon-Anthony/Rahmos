@@ -10,14 +10,14 @@ export const services: Service[] = [
     slug: "company-setup",
     title: "Company setup & formation",
     summary:
-  "UAE company setup consultant for mainland, free zone and offshore structures: trade name reservation, initial approval, licensing and company registration.",
+      "UAE company setup consultant for mainland, free zone and offshore structures: trade name reservation, initial approval, licensing and company registration.",
     tags: ["Mainland", "Free zone", "Offshore"],
   },
   {
     slug: "visa-processing",
     title: "Visa processing",
     summary:
-      "family and dependent visas" +"→" + "Investor, partner, employment and family dependent visa services: entry permits, medical testing, Emirates ID, visa stamping and residency renewals, managed from start to finish.",
+      "family and dependent visas" + "→" + "Investor, partner, employment and family dependent visa services: entry permits, medical testing, Emirates ID, visa stamping and residency renewals, managed from start to finish.",
     tags: ["Investor", "Employment", "Family"],
   },
   {
@@ -36,32 +36,32 @@ export const services: Service[] = [
   },
   {
     slug: "tax-advisory",
-    title: "Tax advisory: VAT, CT & Invoice",
+    title: "Tax advisory: VAT, CT & E-invoicing",
     summary:
       "VAT registration and filing, UAE Corporate Tax registration and compliance, transfer pricing guidance where relevant, and FTA liaison on your behalf.",
-    tags: ["VAT", "Corporate tax", "Invoice", "FTA"],
+    tags: ["VAT", "Corporate tax", "E-invoicing", "FTA"],
   },
   {
     slug: "consulting-compliance",
     title: "Management consulting & PRO services",
     summary:
-      "Corporate secretarial, licence renewals, establishment card processing, and management advisory to support structure, growth and governance decisions.",
-    tags: ["PRO", "Renewals", "Advisory"],
+      "PRO services and management advisory: licence renewals, company amendments, establishment cards, document attestation, liquidation support and governance advice.",
+    tags: ["PRO", "Renewals", "Amendments", "Liquidation"],
   },
-    {
+  {
     slug: "golden-visa",
     title: "Golden Visa",
     summary:
       "Long-term UAE residency for investors, entrepreneurs, skilled professionals and property owners, with the full application managed for you.",
     tags: ["Investor", "Entrepreneur", "Talent"],
   },
-  {
-    slug: "pro-services",
-    title: "PRO services",
-    summary:
-      "Government paperwork handled for you: licence renewals, establishment cards, document attestation, amendments and typing-centre work.",
-    tags: ["Renewals", "Attestation", "Amendments"],
-  },
+  // {
+  //   slug: "pro-services",
+  //   title: "PRO services",
+  //   summary:
+  //     "Government paperwork handled for you: licence renewals, establishment cards, document attestation, amendments and typing-centre work.",
+  //   tags: ["Renewals", "Attestation", "Amendments"],
+  // },
   {
     slug: "trademark-registration",
     title: "Trademark registration",

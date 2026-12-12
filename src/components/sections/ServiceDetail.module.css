@@ -31,7 +31,14 @@
 .body { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: var(--s-24); padding-block: var(--s-24); align-items: start; }
 .main { display: grid; gap: var(--s-24); }
 .main h2 { display: flex; align-items: baseline; gap: var(--s-4); font-size: var(--step-3); }
-.main h2 span { font-family: var(--font-body); font-size: var(--step--1); font-weight: 600; letter-spacing: 0.1em; color: var(--accent); }
+.main h2 span {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-500);
+}
+
 
 .included { margin-top: var(--s-8); border-top: 1px solid var(--line); }
 .included li { display: grid; grid-template-columns: 13rem 1fr; gap: var(--s-6); padding-block: var(--s-6); border-bottom: 1px solid var(--line); }

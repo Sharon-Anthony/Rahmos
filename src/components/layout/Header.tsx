@@ -50,7 +50,7 @@ export function Header() {
         <Link href="/" className={styles.brand} aria-label={`${site.shortName}, home`} onClick={close}>
           <img src="/images/logo.png" alt="Rahmos" height="54" />
           <span className={styles.word}>{site.shortName}</span>
-         
+
         </Link>
 
         <button
@@ -70,11 +70,16 @@ export function Header() {
           <ul ref={listRef} className={styles.list} onMouseLeave={resetBar}>
             {nav.map((item) => (
               <li key={item.href} className={styles.item} onMouseLeave={() => setDropClosed(false)} onMouseEnter={(e) => setBar(measure(e.currentTarget))}
-onFocus={(e) => setBar(measure(e.currentTarget))}>
+                onFocus={(e) => setBar(measure(e.currentTarget))}>
                 <Link
                   href={item.href}
                   className={styles.link}
-                  aria-current={path.startsWith(item.href) ? "page" : undefined}
+                  aria-current={
+                    path.startsWith(item.href) &&
+                      !(item.dropdown && nav.some((n) => n !== item && path.startsWith(n.href)))
+                      ? "page"
+                      : undefined
+                  }
                   onClick={close}
                 >
                   {item.label}
@@ -106,10 +111,10 @@ onFocus={(e) => setBar(measure(e.currentTarget))}>
               </li>
             ))}
             <li
-  aria-hidden="true"
-  className={styles.bar}
-  style={bar ? { transform: `translateX(${bar.x}px)`, width: bar.w, opacity: 1 } : undefined}
-/>
+              aria-hidden="true"
+              className={styles.bar}
+              style={bar ? { transform: `translateX(${bar.x}px)`, width: bar.w, opacity: 1 } : undefined}
+            />
           </ul>
 
           <div className={styles.right}>

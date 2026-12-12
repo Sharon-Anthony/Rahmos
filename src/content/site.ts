@@ -10,23 +10,26 @@ export const site = {
   coreBusiness: "CSP & Management Consulting",
   coverage: "UAE, GCC & Global",
   contact: {
-    phone: "TODO",       // e.g. +971 X XXX XXXX
-    whatsapp: "94773886445",    // digits only, e.g. 9715XXXXXXXX
-    email: "TODO",
-    address: "TODO",
+    phone: "+971 54 200 4989",
+    whatsapp: "971542004989",
+    email: "info@rahmosconsultancies.com",
+    address: "Amber Tower, Ajman, UAE",
   },
   social: {
-  linkedin: "https://www.linkedin.com/company/your-page",
-  instagram: "https://www.instagram.com/your-page",
-  facebook: "https://www.facebook.com/your-page",
-  x: "",
-} as Record<string, string>,// linkedin, instagram... add when available
+    linkedin: "https://www.linkedin.com/company/your-page",
+    instagram: "https://www.instagram.com/your-page",
+    facebook: "https://www.facebook.com/your-page",
+    x: "",
+  } as Record<string, string>,// linkedin, instagram... add when available
   disclaimer:
     "This site is for general information only and does not constitute legal, tax or investment advice.",
 } as const;
 
 export const nav: ReadonlyArray<{ label: string; href: string; dropdown?: boolean }> = [
   { label: "Services", href: "/services/", dropdown: true },
+  { label: "Golden Visa", href: "/services/golden-visa/" },
+  { label: "Trademark", href: "/services/trademark-registration/" },
+  { label: "Global Setup", href: "/services/global-company-setup/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];

@@ -75,9 +75,13 @@
 .burger { display: none; width: 2.75rem; height: 2.75rem; place-items: center; background: none; border: 1px solid rgb(255 255 255 / 0.2); border-radius: var(--radius-md); color: var(--white); cursor: pointer; }
 .burger svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-@media (max-width: 72rem) { .reach { display: none; } }
+.header .inner { max-width: 88rem; gap: var(--s-6); }
+.nav { gap: var(--s-6); }
+.list { gap: var(--s-6); }
+.link { white-space: nowrap; }
+@media (max-width: 88rem) { .reach { display: none; } }
 
-@media (max-width: 56rem) {
+@media (max-width: 68rem) {
   .burger { display: grid; }
   .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: var(--s-6); padding: var(--s-4) var(--gutter) var(--s-8); background: var(--navy-950); border-bottom: 1px solid rgb(255 255 255 / 0.08); max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
   .nav.open { display: flex; }
