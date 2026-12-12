@@ -5,6 +5,8 @@ import { WhyUs } from "@/components/sections/WhyUs";
 import { Coverage } from "@/components/sections/Coverage";
 import { Enquiry } from "@/components/sections/Enquiry";
 import { CallBand } from "@/components/sections/CallBand";
+import { GlobalReach } from "@/components/sections/GlobalReach";
+import { StrategicPartners } from "@/components/sections/StrategicPartners";
 
 export default function Home() {
   return (
@@ -15,7 +17,9 @@ export default function Home() {
       <ServicesList title="What we do" />
 
       <WhyUs />
+      <StrategicPartners />
       <Process />
+      <GlobalReach />
       <Enquiry />
     </>
   );

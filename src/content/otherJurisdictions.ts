@@ -1,0 +1,18 @@
+export const otherJurisdictions = [
+  { iso: "sg", name: "Singapore" },
+  { iso: "hk", name: "Hong Kong" },
+  { iso: "gb", name: "United Kingdom" },
+  { iso: "us", name: "United States" },
+  { iso: "ca", name: "Canada" },
+  { iso: "vg", name: "British Virgin Islands" },
+  { iso: "ky", name: "Cayman Islands" },
+  { iso: "cn", name: "China" },
+  { iso: "cy", name: "Cyprus" },
+  { iso: "mt", name: "Malta" },
+  { iso: "bz", name: "Belize" },
+  { iso: "mu", name: "Mauritius" },
+  { iso: "kn", name: "St Kitts and Nevis" },
+  { iso: "sc", name: "Seychelles" },
+  { iso: "al", name: "Albania" },
+  { iso: "nl", name: "Netherlands" },
+] as const;

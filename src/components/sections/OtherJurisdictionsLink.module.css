@@ -1,0 +1,10 @@
+.section { padding-block: var(--s-12); }
+.box {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s-6); flex-wrap: wrap;
+  padding: var(--s-8);
+  background: var(--navy-900); color: var(--white);
+  border-radius: 16px;
+}
+.box h2 { font-size: var(--step-2); color: var(--white); margin-bottom: var(--s-2); }
+.box p { color: rgb(255 255 255 / 0.8); }

@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import { contactLinks } from "@/lib/contact";
 import { Container } from "@/components/ui/Container";
-import { ContactForm } from "./ContactForm";
+// import { ContactForm } from "./ContactForm";
+import { RefrensForm } from "./RefrensForm";
 import styles from "./ContactPanel.module.css";
 
 const gets = [
@@ -23,7 +24,8 @@ export function ContactPanel({
         <div className={styles.card}>
           <p className={styles.eyebrow}>Non-binding &amp; confidential</p>
           <h2>{heading}</h2>
-          <ContactForm />
+          {/* <ContactForm /> */}
+          <RefrensForm />
         </div>
 
         <div className={styles.side}>
