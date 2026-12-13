@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Jurisdictions } from "@/components/sections/Jurisdictions";
 import { notFound } from "next/navigation";
 import { services } from "@/content/services";
@@ -20,13 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = services.find((s) => s.slug === slug);
   const detail = getServiceDetail(slug);
   if (!service || !detail) return {};
+  const path = `/services/${slug}/`;
   if (slug === "company-setup") {
-  return {
-    title: "Dubai Company Formation Consultant",
-    description: "UAE company setup consultant for mainland and free zone companies. Dubai business setup advisory from start to finish.",
-  };
-}
-return { title: service.title, description: detail.intro };
+    return pageMeta({
+      title: "Dubai Company Formation Consultant",
+      description: "UAE company setup consultant for mainland and free zone companies. Dubai business setup advisory from start to finish.",
+      path,
+    });
+  }
+  return pageMeta({ title: service.title, description: detail.intro, path });
 }
 
 export default async function ServicePage({ params }: Props) {

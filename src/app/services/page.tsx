@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ServicesList } from "@/components/sections/ServicesList";
 import { Process } from "@/components/sections/Process";
 import { Enquiry } from "@/components/sections/Enquiry";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = pageMeta({
+  title: "Services",
+  description: "Company setup, visa processing, bank accounts, accounting and tax advisory under one roof in the UAE.",
+  path: "/services/",
+});
 
 export default function ServicesPage() {
   return (

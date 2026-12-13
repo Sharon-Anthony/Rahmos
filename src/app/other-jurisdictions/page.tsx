@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { Enquiry } from "@/components/sections/Enquiry";
@@ -6,7 +7,11 @@ import { otherJurisdictions } from "@/content/otherJurisdictions";
 import styles from "@/components/sections/Jurisdictions.module.css";
 
 
-export const metadata: Metadata = { title: "Other jurisdictions we consult for" };
+export const metadata: Metadata = pageMeta({
+  title: "Other jurisdictions we consult for",
+  description: "Beyond the UAE, Rahmos advises on company formation and structuring in jurisdictions around the world.",
+  path: "/other-jurisdictions/",
+});
 
 export default function OtherJurisdictionsPage() {
   return (

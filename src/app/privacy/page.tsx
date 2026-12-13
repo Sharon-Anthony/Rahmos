@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = pageMeta({
+  title: "Privacy Policy",
+  description: "How Rahmos Consultancies collects, uses and protects the details you share through our enquiry form or WhatsApp.",
+  path: "/privacy/",
+});
 
 export default function PrivacyPage() {
   return (

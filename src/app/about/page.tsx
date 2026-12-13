@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { about } from "@/content/about";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
@@ -6,7 +7,7 @@ import { Coverage } from "@/components/sections/Coverage";
 import { Enquiry } from "@/components/sections/Enquiry";
 import styles from "./about.module.css";
 
-export const metadata: Metadata = { title: "About", description: about.intro };
+export const metadata: Metadata = pageMeta({ title: "About", description: about.intro, path: "/about/" });
 
 export default function AboutPage() {
   return (
